@@ -37,6 +37,30 @@
     <string name="role_venue">الدور: صاحب مكان</string>
     <string name="switch_role">تبديل الدور النشط (عرض تجريبي)</string>
 
+    <!-- Auth & Profiles -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="register_title">إنشاء حساب</string>
+    <string name="email_hint">البريد الإلكتروني</string>
+    <string name="password_hint">كلمة المرور</string>
+    <string name="confirm_password_hint">تأكيد كلمة المرور</string>
+    <string name="display_name_hint">الاسم الكامل</string>
+    <string name="select_role">اختر الدور</string>
+    <string name="role_option_public">جمهور (محب للموسيقى)</string>
+    <string name="role_option_musician">عازف / فرقة</string>
+    <string name="role_option_venue">صاحب مكان</string>
+    <string name="btn_login">تسجيل الدخول</string>
+    <string name="btn_register">تسجيل</string>
+    <string name="btn_logout">تسجيل الخروج</string>
+    <string name="prompt_no_account">ليس لديك حساب؟ سجل</string>
+    <string name="prompt_has_account">لديك حساب بالفعل؟ تسجيل الدخول</string>
+    <string name="welcome_guest">مرحباً بك في Next Gig! قم تسجيل الدخول لإدارة ملفك الشخصي ومفضلاتك.</string>
+    <string name="label_email">البريد الإلكتروني: </string>
+    <string name="label_role">الدور: </string>
+    <string name="error_empty_fields">الرجاء ملء جميع الحقول</string>
+    <string name="error_password_mismatch">كلمات المرور غير متطابقة</string>
+    <string name="error_password_length">يجب أن تكون كلمة المرور 6 أحرف على الأقل</string>
+    <string name="registration_success">تم التسجيل بنجاح!</string>
+
     <!-- Event Detail -->
     <string name="event_detail_title">تفاصيل الحفل</string>
     <string name="event_not_found">Concert not found</string>
