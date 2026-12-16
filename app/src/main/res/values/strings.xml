@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Next Gig</string>
+    <string name="welcome_message">Welcome to Next Gig</string>
+    <string name="subtitle_discover">Discover live music events in Tunisia</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home Tab -->
+    <string name="home_title">Live Music in Tunisia</string>
+    <string name="home_subtitle">Discover upcoming concerts and artists</string>
+    <string name="featured_events">Featured Concerts</string>
+    <string name="view_details">View Details</string>
+
+    <!-- Explore Tab -->
+    <string name="explore_title">Explore Concerts</string>
+    <string name="search_hint">Search artist, venue, or genre…</string>
+    <string name="all_genres">All Genres</string>
+    <string name="all_cities">All Cities</string>
+    <string name="reset_filters">Clear Filters</string>
+    <string name="no_events_found">No concerts found matching your criteria</string>
+
+    <!-- Favorites Tab -->
+    <string name="favorites_title">Your Favorites</string>
+    <string name="favorites_empty">No favorites saved yet. Tap the heart icon on any concert to save it here.</string>
+    <string name="favorite_added">Added to favorites</string>
+    <string name="favorite_removed">Removed from favorites</string>
+    <string name="content_desc_favorite">Toggle favorite</string>
+
+    <!-- Profile Tab -->
+    <string name="profile_title">User Profile &amp; Roles</string>
+    <string name="role_public">Role: Music Lover (Public)</string>
+    <string name="role_musician">Role: Musician / Band</string>
+    <string name="role_venue">Role: Venue Owner</string>
+    <string name="switch_role">Switch Active Role (Demo)</string>
+
+    <!-- Event Detail -->
+    <string name="event_detail_title">Concert Details</string>
+    <string name="event_not_found">Concert not found</string>
+    <string name="price_label">Price: </string>
+    <string name="book_ticket">Book Free Reservation</string>
+
+    <!-- Profiles -->
+    <string name="artist_profile_title">Artist Profile</string>
+    <string name="venue_profile_title">Venue Profile</string>
+    <string name="artist_city">City: </string>
+    <string name="venue_address">Address: </string>
+    <string name="venue_capacity">Capacity: </string>
+    <string name="view_artist_profile">View Artist Profile</string>
+    <string name="view_venue_profile">View Venue Profile</string>
+
+    <!-- Maps -->
+    <string name="open_in_maps">Open in Maps</string>
+    <string name="location_unavailable">Location coordinates unavailable for this venue</string>
+    <string name="map_app_not_found">No map application found</string>
+    <string name="map_attribution">OpenFreeMap © OpenMapTiles Data from OpenStreetMap</string>
+</resources>

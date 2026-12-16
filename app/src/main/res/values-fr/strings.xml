@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Next Gig</string>
+    <string name="welcome_message">Bienvenue sur Next Gig</string>
+    <string name="subtitle_discover">Découvrez des concerts en Tunisie</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_explore">Explorer</string>
+    <string name="nav_favorites">Favoris</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Home Tab -->
+    <string name="home_title">Musique live en Tunisie</string>
+    <string name="home_subtitle">Découvrez les concerts et artistes à venir</string>
+    <string name="featured_events">Concerts à la une</string>
+    <string name="view_details">Voir les détails</string>
+
+    <!-- Explore Tab -->
+    <string name="explore_title">Explorer les concerts</string>
+    <string name="search_hint">Rechercher un artiste, un lieu, un genre…</string>
+    <string name="all_genres">Tous les genres</string>
+    <string name="all_cities">Toutes les villes</string>
+    <string name="reset_filters">Effacer les filtres</string>
+    <string name="no_events_found">Aucun concert ne correspond à vos critères</string>
+
+    <!-- Favorites Tab -->
+    <string name="favorites_title">Vos favoris</string>
+    <string name="favorites_empty">Aucun favori enregistré. Appuyez sur l\'icône cœur d\'un concert pour l\'ajouter ici.</string>
+    <string name="favorite_added">Ajouté aux favoris</string>
+    <string name="favorite_removed">Retiré des favoris</string>
+    <string name="content_desc_favorite">Basculer le favori</string>
+
+    <!-- Profile Tab -->
+    <string name="profile_title">Profil utilisateur et rôles</string>
+    <string name="role_public">Rôle : Mélomane (Public)</string>
+    <string name="role_musician">Rôle : Musicien / Groupe</string>
+    <string name="role_venue">Rôle : Responsable de lieu</string>
+    <string name="switch_role">Changer de rôle (Démo)</string>
+
+    <!-- Event Detail -->
+    <string name="event_detail_title">Détails du concert</string>
+    <string name="event_not_found">Concert introuvable</string>
+    <string name="price_label">Prix : </string>
+    <string name="book_ticket">Réserver gratuitement</string>
+
+    <!-- Profiles -->
+    <string name="artist_profile_title">Profil de l\u0027artiste</string>
+    <string name="venue_profile_title">Profil du lieu</string>
+    <string name="artist_city">Ville : </string>
+    <string name="venue_address">Adresse : </string>
+    <string name="venue_capacity">Capacité : </string>
+    <string name="view_artist_profile">Voir le profil de l\u0027artiste</string>
+    <string name="view_venue_profile">Voir le profil du lieu</string>
+
+    <!-- Maps -->
+    <string name="open_in_maps">Ouvrir dans une application de cartographie</string>
+    <string name="location_unavailable">Coordonnées géographiques non disponibles pour ce lieu</string>
+    <string name="map_app_not_found">Aucune application de plan trouvée</string>
+    <string name="map_attribution">OpenFreeMap © OpenMapTiles Data from OpenStreetMap</string>
+</resources>

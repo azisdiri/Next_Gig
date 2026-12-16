@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Next Gig</string>
+    <string name="welcome_message">مرحباً بك في Next Gig</string>
+    <string name="subtitle_discover">اكتشف حفلات الموسيقى الحية في تونس</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_explore">استكشاف</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_profile">الملف الشخصي</string>
+
+    <!-- Home Tab -->
+    <string name="home_title">الموسيقى الحية في تونس</string>
+    <string name="home_subtitle">اكتشف الحفلات والفنانين القادمين</string>
+    <string name="featured_events">الحفلات المميزة</string>
+    <string name="view_details">عرض التفاصيل</string>
+
+    <!-- Explore Tab -->
+    <string name="explore_title">استكشاف الحفلات</string>
+    <string name="search_hint">ابحث عن فنان، مكان، أو نوع…</string>
+    <string name="all_genres">جميع الأنواع</string>
+    <string name="all_cities">جميع المدن</string>
+    <string name="reset_filters">مسح الفلاتر</string>
+    <string name="no_events_found">لم يتم العثور على حفلات تطابق معاييرك</string>
+
+    <!-- Favorites Tab -->
+    <string name="favorites_title">مفضلاتك</string>
+    <string name="favorites_empty">لا توجد مفضلة محفوظة حتى الآن. اضغط على أيقونة القلب في أي حفل لحفظه هنا.</string>
+    <string name="favorite_added">تمت الإضافة إلى المفضلة</string>
+    <string name="favorite_removed">تمت الإزالة من المفضلة</string>
+    <string name="content_desc_favorite">تبديل المفضلة</string>
+
+    <!-- Profile Tab -->
+    <string name="profile_title">الملف الشخصي والأدوار</string>
+    <string name="role_public">الدور: محب للموسيقى (جمهور)</string>
+    <string name="role_musician">الدور: عازف / فرقة</string>
+    <string name="role_venue">الدور: صاحب مكان</string>
+    <string name="switch_role">تبديل الدور النشط (عرض تجريبي)</string>
+
+    <!-- Event Detail -->
+    <string name="event_detail_title">تفاصيل الحفل</string>
+    <string name="event_not_found">Concert not found</string>
+    <string name="price_label">السعر: </string>
+    <string name="book_ticket">حجز تذكرة مجانية</string>
+
+    <!-- Profiles -->
+    <string name="artist_profile_title">ملف الفنان</string>
+    <string name="venue_profile_title">ملف المكان</string>
+    <string name="artist_city">المدينة: </string>
+    <string name="venue_address">العنوان: </string>
+    <string name="venue_capacity">السعة: </string>
+    <string name="view_artist_profile">عرض ملف الفنان</string>
+    <string name="view_venue_profile">عرض ملف المكان</string>
+
+    <!-- Maps -->
+    <string name="open_in_maps">فتح في الخرائط</string>
+    <string name="location_unavailable">إحداثيات الموقع غير متوفرة لهذا المكان</string>
+    <string name="map_app_not_found">لم يتم العثور على تطبيق خريطة</string>
+    <string name="map_attribution">OpenFreeMap © OpenMapTiles Data from OpenStreetMap</string>
+</resources>
