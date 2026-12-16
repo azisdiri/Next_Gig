@@ -68,6 +68,9 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         Artist artist = repo.getArtistById(event.getArtistId());
         Venue venue = repo.getVenueById(event.getVenueId());
 
+        int posterResId = event.getImageResId() != 0 ? event.getImageResId() : R.drawable.ic_launcher_background;
+        holder.ivEventPoster.setImageResource(posterResId);
+
         holder.tvTitle.setText(event.getTitle());
         holder.tvArtist.setText(artist != null ? artist.getName() : "");
 
@@ -122,12 +125,14 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
+        ImageView ivEventPoster;
         TextView tvTitle, tvArtist, tvVenue, tvDate;
         MaterialButton btnDetails;
         ImageView btnFavorite;
 
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
+            ivEventPoster = itemView.findViewById(R.id.ivEventPoster);
             tvTitle = itemView.findViewById(R.id.tvItemTitle);
             tvArtist = itemView.findViewById(R.id.tvItemArtist);
             tvVenue = itemView.findViewById(R.id.tvItemVenue);

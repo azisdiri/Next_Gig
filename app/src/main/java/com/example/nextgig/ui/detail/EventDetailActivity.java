@@ -35,6 +35,7 @@ public class EventDetailActivity extends AppCompatActivity {
         eventId = getIntent().getStringExtra("event_id");
         Event event = EventRepository.getInstance().getEventById(eventId);
 
+        ImageView ivEventPoster = findViewById(R.id.ivEventPoster);
         TextView tvConcertName = findViewById(R.id.tvConcertName);
         TextView tvArtist = findViewById(R.id.tvArtist);
         TextView tvDate = findViewById(R.id.tvDate);
@@ -48,6 +49,9 @@ public class EventDetailActivity extends AppCompatActivity {
             EventRepository repo = EventRepository.getInstance();
             Artist artist = repo.getArtistById(event.getArtistId());
             Venue venue = repo.getVenueById(event.getVenueId());
+
+            int posterResId = event.getImageResId() != 0 ? event.getImageResId() : R.drawable.ic_launcher_background;
+            ivEventPoster.setImageResource(posterResId);
 
             tvConcertName.setText(event.getTitle());
             tvArtist.setText(artist != null ? artist.getName() + " (" + artist.getGenres() + ") — " + getString(R.string.view_artist_profile) : "");

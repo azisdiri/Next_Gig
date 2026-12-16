@@ -9,8 +9,9 @@ public class Event {
     private final String genre;
     private final long startTimeMillis;
     private final double priceTnd;
+    private final int imageResId;
 
-    public Event(String id, String title, String description, String artistId, String venueId, String genre, long startTimeMillis, double priceTnd) {
+    public Event(String id, String title, String description, String artistId, String venueId, String genre, long startTimeMillis, double priceTnd, int imageResId) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -19,6 +20,7 @@ public class Event {
         this.genre = genre;
         this.startTimeMillis = startTimeMillis;
         this.priceTnd = priceTnd;
+        this.imageResId = imageResId;
     }
 
     public String getId() { return id; }
@@ -29,4 +31,5 @@ public class Event {
     public String getGenre() { return genre; }
     public long getStartTimeMillis() { return startTimeMillis; }
     public double getPriceTnd() { return priceTnd; }
+    public int getImageResId() { return imageResId; }
 }

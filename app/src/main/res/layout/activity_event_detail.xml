@@ -10,16 +10,27 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <ImageView
+            android:id="@+id/ivEventPoster"
+            android:layout_width="0dp"
+            android:layout_height="220dp"
+            android:contentDescription="@string/event_detail_title"
+            android:scaleType="centerCrop"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:id="@+id/tvDetailTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="@string/event_detail_title"
             android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/btnDetailFavorite"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/ivEventPoster" />
 
         <ImageView
             android:id="@+id/btnDetailFavorite"
@@ -29,8 +40,7 @@
             android:contentDescription="@string/content_desc_favorite"
             android:padding="8dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_nav_favorites" />
+            app:layout_constraintTop_toBottomOf="@id/ivEventPoster" />
 
         <TextView
             android:id="@+id/tvConcertName"

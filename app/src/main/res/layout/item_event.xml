@@ -12,13 +12,15 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvItemTitle"
+        <ImageView
+            android:id="@+id/ivEventPoster"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/btnItemFavorite"
+            android:layout_height="120dp"
+            android:layout_marginBottom="12dp"
+            android:background="#EEEEEE"
+            android:contentDescription="@string/event_detail_title"
+            android:scaleType="centerCrop"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -26,7 +28,9 @@
             android:id="@+id/btnItemFavorite"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="#80000000"
             android:contentDescription="@string/content_desc_favorite"
             android:padding="8dp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -34,12 +38,23 @@
             app:srcCompat="@drawable/ic_nav_favorites" />
 
         <TextView
+            android:id="@+id/tvItemTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivEventPoster" />
+
+        <TextView
             android:id="@+id/tvItemArtist"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textSize="14sp"
-            app:layout_constraintEnd_toStartOf="@id/btnItemFavorite"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvItemTitle" />
 
