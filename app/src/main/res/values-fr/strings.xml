@@ -37,6 +37,30 @@
     <string name="role_venue">Rôle : Responsable de lieu</string>
     <string name="switch_role">Changer de rôle (Démo)</string>
 
+    <!-- Auth & Profiles -->
+    <string name="login_title">Connexion</string>
+    <string name="register_title">Créer un compte</string>
+    <string name="email_hint">E-mail</string>
+    <string name="password_hint">Mot de passe</string>
+    <string name="confirm_password_hint">Confirmer le mot de passe</string>
+    <string name="display_name_hint">Nom complet</string>
+    <string name="select_role">Sélectionner un rôle</string>
+    <string name="role_option_public">Public (Mélomane)</string>
+    <string name="role_option_musician">Musicien / Groupe</string>
+    <string name="role_option_venue">Responsable de lieu</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="btn_logout">Se déconnecter</string>
+    <string name="prompt_no_account">Vous n\'avez pas de compte ? S\'inscrire</string>
+    <string name="prompt_has_account">Vous avez déjà un compte ? Se connecter</string>
+    <string name="welcome_guest">Bienvenue sur Next Gig ! Connectez-vous pour gérer votre profil et vos favoris.</string>
+    <string name="label_email">E-mail : </string>
+    <string name="label_role">Rôle : </string>
+    <string name="error_empty_fields">Veuillez remplir tous les champs</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="error_password_length">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="registration_success">Inscription réussie !</string>
+
     <!-- Event Detail -->
     <string name="event_detail_title">Détails du concert</string>
     <string name="event_not_found">Concert introuvable</string>
