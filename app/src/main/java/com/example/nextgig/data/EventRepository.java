@@ -106,6 +106,69 @@ public class EventRepository {
         ));
     }
 
+    public void addArtists(List<Artist> newArtists) {
+        if (newArtists == null) return;
+        for (Artist artist : newArtists) {
+            addArtist(artist);
+        }
+    }
+
+    public void addVenues(List<Venue> newVenues) {
+        if (newVenues == null) return;
+        for (Venue venue : newVenues) {
+            addVenue(venue);
+        }
+    }
+
+    public void addEvents(List<Event> newEvents) {
+        if (newEvents == null) return;
+        for (Event event : newEvents) {
+            addEvent(event);
+        }
+    }
+
+    public void addArtist(Artist artist) {
+        if (artist == null) return;
+        boolean exists = false;
+        for (Artist existing : artists) {
+            if (existing.getId().equals(artist.getId())) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            artists.add(artist);
+        }
+    }
+
+    public void addVenue(Venue venue) {
+        if (venue == null) return;
+        boolean exists = false;
+        for (Venue existing : venues) {
+            if (existing.getId().equals(venue.getId())) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            venues.add(venue);
+        }
+    }
+
+    public void addEvent(Event event) {
+        if (event == null) return;
+        boolean exists = false;
+        for (Event existing : events) {
+            if (existing.getId().equals(event.getId())) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            events.add(event);
+        }
+    }
+
     public List<Event> getAllEvents() {
         return new ArrayList<>(events);
     }
@@ -149,6 +212,31 @@ public class EventRepository {
             }
         }
         return null;
+    }
+
+    public void updateArtistImage(String artistId, String imageUrl) {
+        for (int i = 0; i < artists.size(); i++) {
+            Artist artist = artists.get(i);
+            if (artist.getId().equals(artistId)) {
+                artists.set(i, new Artist(artist.getId(), artist.getName(), artist.getDescription(),
+                        artist.getGenres(), artist.getCity(), artist.getImageResId(), imageUrl,
+                        artist.getOwnerUid(), artist.getVerificationStatus()));
+                return;
+            }
+        }
+    }
+
+    public void updateVenueImage(String venueId, String imageUrl) {
+        for (int i = 0; i < venues.size(); i++) {
+            Venue venue = venues.get(i);
+            if (venue.getId().equals(venueId)) {
+                venues.set(i, new Venue(venue.getId(), venue.getName(), venue.getDescription(),
+                        venue.getAddress(), venue.getCity(), venue.getGovernorate(), venue.getLatitude(),
+                        venue.getLongitude(), venue.getCapacity(), venue.getImageResId(), imageUrl,
+                        venue.getOwnerUid(), venue.getVerificationStatus()));
+                return;
+            }
+        }
     }
 
     public List<String> getAvailableGenres() {

@@ -23,6 +23,7 @@ public class AuthRepository {
 
     public interface ProfileCallback {
         void onSuccess(Map<String, Object> profileData);
+        void onNotFound();
         void onError(String errorMessage);
     }
 
@@ -119,7 +120,7 @@ public class AuthRepository {
                         callback.onSuccess(documentSnapshot.getData());
                     } else {
                         Log.w(TAG, "getUserProfile() failed: Profile document not found for UID: " + uid);
-                        callback.onError("Profile not found");
+                        callback.onNotFound();
                     }
                 })
                 .addOnFailureListener(e -> {

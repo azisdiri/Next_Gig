@@ -17,6 +17,7 @@ import com.example.nextgig.data.FavoriteDatabaseHelper;
 import com.example.nextgig.model.Artist;
 import com.example.nextgig.model.Event;
 import com.example.nextgig.model.Venue;
+import com.example.nextgig.util.ImageUploadManager;
 import com.google.android.material.button.MaterialButton;
 
 import java.text.SimpleDateFormat;
@@ -69,7 +70,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         Venue venue = repo.getVenueById(event.getVenueId());
 
         int posterResId = event.getImageResId() != 0 ? event.getImageResId() : R.drawable.ic_launcher_background;
-        holder.ivEventPoster.setImageResource(posterResId);
+        ImageUploadManager.load(holder.ivEventPoster, event.getImageUrl(), posterResId);
 
         holder.tvTitle.setText(event.getTitle());
         holder.tvArtist.setText(artist != null ? artist.getName() : "");
