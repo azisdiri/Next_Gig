@@ -14,12 +14,17 @@
     <string name="home_subtitle">Discover upcoming concerts and artists</string>
     <string name="featured_events">Featured Concerts</string>
     <string name="view_details">View Details</string>
+    <string name="loading_events">Loading concerts…</string>
+    <string name="no_events_home">No upcoming concerts found.</string>
+    <string name="fallback_mock_notice">Offline / Connection error: Showing demo concerts.</string>
 
     <!-- Explore Tab -->
     <string name="explore_title">Explore Concerts</string>
     <string name="search_hint">Search artist, venue, or genre…</string>
     <string name="all_genres">All Genres</string>
     <string name="all_cities">All Cities</string>
+    <string name="no_genres_available">No genres available</string>
+    <string name="no_cities_available">No cities available</string>
     <string name="reset_filters">Clear Filters</string>
     <string name="no_events_found">No concerts found matching your criteria</string>
 
@@ -37,6 +42,47 @@
     <string name="role_venue">Role: Venue Owner</string>
     <string name="switch_role">Switch Active Role (Demo)</string>
 
+    <!-- Auth & Profiles -->
+    <string name="login_title">Login</string>
+    <string name="register_title">Create Account</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+    <string name="display_name_hint">Full Name</string>
+    <string name="select_role">Select Role</string>
+    <string name="role_option_public">Public (Music Lover)</string>
+    <string name="role_option_musician">Musician / Band</string>
+    <string name="role_option_venue">Venue Owner</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_logout">Logout</string>
+    <string name="prompt_no_account">Don\'t have an account? Register</string>
+    <string name="prompt_has_account">Already have an account? Login</string>
+    <string name="welcome_guest">Welcome to Next Gig! Sign in to manage your profile and favorites.</string>
+    <string name="label_email">Email: </string>
+    <string name="label_role">Role: </string>
+    <string name="error_empty_fields">Please fill in all fields</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+    <string name="registration_success">Registration successful!</string>
+    <string name="role_desc_public">Account Type: Music Fan / Listener</string>
+    <string name="role_desc_musician">Artist Account — Manage your concerts and artist profile</string>
+    <string name="role_desc_venue">Venue Owner Account — Manage your venue and events</string>
+    <string name="artist_profile_prompt">No artist profile found. Submit one for verification.</string>
+    <string name="venue_profile_prompt">No venue profile found. Submit one for verification.</string>
+    <string name="profile_checking">Checking your profile…</string>
+    <string name="profile_already_submitted">Your profile is already submitted.</string>
+    <string name="profile_submission_success">Profile submitted for review.</string>
+    <string name="profile_submission_failed">Profile submission failed: %1$s</string>
+    <string name="profile_required_field">This field is required</string>
+    <string name="venue_capacity_invalid">Enter a positive capacity</string>
+    <string name="profile_loading_error">Could not load user profile. Please check your connection.</string>
+    <string name="profile_loading">Loading profile…</string>
+    <string name="profile_user_default">User</string>
+    <string name="logged_out_toast">Logged out</string>
+    <string name="profile_error_invalid_role">Error: Invalid user role</string>
+    <string name="profile_error_missing_doc">Error: User profile not found</string>
+
     <!-- Event Detail -->
     <string name="event_detail_title">Concert Details</string>
     <string name="event_not_found">Concert not found</string>
@@ -51,6 +97,45 @@
     <string name="venue_capacity">Capacity: </string>
     <string name="view_artist_profile">View Artist Profile</string>
     <string name="view_venue_profile">View Venue Profile</string>
+    <string name="artist_submission_title">Submit Artist Profile</string>
+    <string name="artist_name_hint">Artist or band name</string>
+    <string name="artist_description_hint">Biography (optional)</string>
+    <string name="artist_genres_hint">Genres, separated by commas (optional)</string>
+    <string name="artist_city_hint">City (optional)</string>
+    <string name="submit_artist_profile">Submit artist profile</string>
+    <string name="venue_submission_title">Submit Venue Profile</string>
+    <string name="venue_name_hint">Venue name</string>
+    <string name="venue_description_hint">Description (optional)</string>
+    <string name="venue_address_hint">Address</string>
+    <string name="venue_city_hint">City</string>
+    <string name="venue_governorate_hint">Governorate</string>
+    <string name="venue_capacity_hint">Capacity</string>
+    <string name="submit_venue_profile">Submit venue profile</string>
+    <string name="create_event">Create Event</string>
+    <string name="create_event_title">Create Event</string>
+    <string name="event_title_hint">Event title</string>
+    <string name="event_description_hint">Description</string>
+    <string name="event_choose_date_time">Choose date and time</string>
+    <string name="event_date_time_not_selected">Date and time not selected</string>
+    <string name="event_date_time_required">Choose an event date and time.</string>
+    <string name="event_date_time_future">Choose a future date and time.</string>
+    <string name="event_genre_hint">Genre</string>
+    <string name="event_venue_label">Verified venue</string>
+    <string name="event_venue_city">City: %1$s</string>
+    <string name="event_sign_in_required">Sign in to create an event.</string>
+    <string name="event_no_verified_artist">A verified artist profile is required to create events.</string>
+    <string name="event_no_verified_venues">No verified venues owned by you are available.</string>
+    <string name="event_profile_load_failed">Could not load your verified artist or venues.</string>
+    <string name="event_venue_required">Select a verified venue.</string>
+    <string name="event_creation_success">Event created and published.</string>
+    <string name="event_creation_failed">Event creation failed: %1$s</string>
+    <string name="select_image">Select image (optional)</string>
+    <string name="change_image">Add or change image</string>
+    <string name="artist_profile_image">Artist profile image</string>
+    <string name="venue_profile_image">Venue photo</string>
+    <string name="event_cover_image">Event cover image</string>
+    <string name="image_upload_failed">Image upload failed: %1$s</string>
+    <string name="image_updated">Image updated.</string>
 
     <!-- Maps -->
     <string name="open_in_maps">Open in Maps</string>

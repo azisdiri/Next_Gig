@@ -14,12 +14,17 @@
     <string name="home_subtitle">اكتشف الحفلات والفنانين القادمين</string>
     <string name="featured_events">الحفلات المميزة</string>
     <string name="view_details">عرض التفاصيل</string>
+    <string name="loading_events">جاري تحميل الحفلات…</string>
+    <string name="no_events_home">لم يتم العثور على حفلات قادمة.</string>
+    <string name="fallback_mock_notice">خطأ في الاتصال: يتم عرض حفلات العرض التجريبي.</string>
 
     <!-- Explore Tab -->
     <string name="explore_title">استكشاف الحفلات</string>
     <string name="search_hint">ابحث عن فنان، مكان، أو نوع…</string>
     <string name="all_genres">جميع الأنواع</string>
     <string name="all_cities">جميع المدن</string>
+    <string name="no_genres_available">لا توجد أنواع متاحة</string>
+    <string name="no_cities_available">لا توجد مدن متاحة</string>
     <string name="reset_filters">مسح الفلاتر</string>
     <string name="no_events_found">لم يتم العثور على حفلات تطابق معاييرك</string>
 
@@ -37,6 +42,47 @@
     <string name="role_venue">الدور: صاحب مكان</string>
     <string name="switch_role">تبديل الدور النشط (عرض تجريبي)</string>
 
+    <!-- Auth & Profiles -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="register_title">إنشاء حساب</string>
+    <string name="email_hint">البريد الإلكتروني</string>
+    <string name="password_hint">كلمة المرور</string>
+    <string name="confirm_password_hint">تأكيد كلمة المرور</string>
+    <string name="display_name_hint">الاسم الكامل</string>
+    <string name="select_role">اختر الدور</string>
+    <string name="role_option_public">جمهور (محب للموسيقى)</string>
+    <string name="role_option_musician">عازف / فرقة</string>
+    <string name="role_option_venue">صاحب مكان</string>
+    <string name="btn_login">تسجيل الدخول</string>
+    <string name="btn_register">تسجيل</string>
+    <string name="btn_logout">تسجيل الخروج</string>
+    <string name="prompt_no_account">ليس لديك حساب؟ سجل</string>
+    <string name="prompt_has_account">لديك حساب بالفعل؟ تسجيل الدخول</string>
+    <string name="welcome_guest">مرحباً بك في Next Gig! قم تسجيل الدخول لإدارة ملفك الشخصي ومفضلاتك.</string>
+    <string name="label_email">البريد الإلكتروني: </string>
+    <string name="label_role">الدور: </string>
+    <string name="error_empty_fields">الرجاء ملء جميع الحقول</string>
+    <string name="error_password_mismatch">كلمات المرور غير متطابقة</string>
+    <string name="error_password_length">يجب أن تكون كلمة المرور 6 أحرف على الأقل</string>
+    <string name="registration_success">تم التسجيل بنجاح!</string>
+    <string name="role_desc_public">نوع الحساب: مستمع / محب للموسيقى</string>
+    <string name="role_desc_musician">حساب فنان — إدارة حفلاتك وملفك الشخصي</string>
+    <string name="role_desc_venue">حساب صاحب مكان — إدارة مكانك وفعالياتك</string>
+    <string name="artist_profile_prompt">لم يتم العثور على ملف فنان. أرسل ملفاً للمراجعة.</string>
+    <string name="venue_profile_prompt">لم يتم العثور على ملف مكان. أرسل ملفاً للمراجعة.</string>
+    <string name="profile_checking">جارٍ التحقق من ملفك…</string>
+    <string name="profile_already_submitted">تم إرسال ملفك بالفعل.</string>
+    <string name="profile_submission_success">تم إرسال الملف للمراجعة.</string>
+    <string name="profile_submission_failed">تعذر إرسال الملف: %1$s</string>
+    <string name="profile_required_field">هذا الحقل مطلوب</string>
+    <string name="venue_capacity_invalid">أدخل سعة موجبة</string>
+    <string name="profile_loading_error">تعذر تحميل ملف تعريف المستخدم. يرجى التحقق من اتصالك.</string>
+    <string name="profile_loading">جاري تحميل الملف الشخصي…</string>
+    <string name="profile_user_default">مستخدم</string>
+    <string name="logged_out_toast">تم تسجيل الخروج</string>
+    <string name="profile_error_invalid_role">Error: Invalid user role</string>
+    <string name="profile_error_missing_doc">Error: User profile not found</string>
+
     <!-- Event Detail -->
     <string name="event_detail_title">تفاصيل الحفل</string>
     <string name="event_not_found">Concert not found</string>
@@ -46,11 +92,50 @@
     <!-- Profiles -->
     <string name="artist_profile_title">ملف الفنان</string>
     <string name="venue_profile_title">ملف المكان</string>
-    <string name="artist_city">المدينة: </string>
+    <string name="artist_city"> المدينة: </string>
     <string name="venue_address">العنوان: </string>
     <string name="venue_capacity">السعة: </string>
     <string name="view_artist_profile">عرض ملف الفنان</string>
     <string name="view_venue_profile">عرض ملف المكان</string>
+    <string name="artist_submission_title">إرسال ملف فنان</string>
+    <string name="artist_name_hint">اسم الفنان أو الفرقة</string>
+    <string name="artist_description_hint">نبذة (اختياري)</string>
+    <string name="artist_genres_hint">الأنواع مفصولة بفواصل (اختياري)</string>
+    <string name="artist_city_hint">المدينة (اختياري)</string>
+    <string name="submit_artist_profile">إرسال ملف الفنان</string>
+    <string name="venue_submission_title">إرسال ملف مكان</string>
+    <string name="venue_name_hint">اسم المكان</string>
+    <string name="venue_description_hint">الوصف (اختياري)</string>
+    <string name="venue_address_hint">العنوان</string>
+    <string name="venue_city_hint">المدينة</string>
+    <string name="venue_governorate_hint">الولاية</string>
+    <string name="venue_capacity_hint">السعة</string>
+    <string name="submit_venue_profile">إرسال ملف المكان</string>
+    <string name="create_event">إنشاء فعالية</string>
+    <string name="create_event_title">إنشاء فعالية</string>
+    <string name="event_title_hint">عنوان الفعالية</string>
+    <string name="event_description_hint">الوصف</string>
+    <string name="event_choose_date_time">اختر التاريخ والوقت</string>
+    <string name="event_date_time_not_selected">لم يتم اختيار التاريخ والوقت</string>
+    <string name="event_date_time_required">اختر تاريخ ووقت الفعالية.</string>
+    <string name="event_date_time_future">اختر تاريخاً ووقتاً في المستقبل.</string>
+    <string name="event_genre_hint">النوع الموسيقي</string>
+    <string name="event_venue_label">مكان موثّق</string>
+    <string name="event_venue_city">المدينة: %1$s</string>
+    <string name="event_sign_in_required">سجّل الدخول لإنشاء فعالية.</string>
+    <string name="event_no_verified_artist">يلزم وجود ملف فنان موثّق لإنشاء الفعاليات.</string>
+    <string name="event_no_verified_venues">لا توجد أماكن موثّقة مملوكة لك.</string>
+    <string name="event_profile_load_failed">تعذر تحميل ملف الفنان أو الأماكن الموثّقة.</string>
+    <string name="event_venue_required">اختر مكاناً موثّقاً.</string>
+    <string name="event_creation_success">تم إنشاء الفعالية ونشرها.</string>
+    <string name="event_creation_failed">تعذر إنشاء الفعالية: %1$s</string>
+    <string name="select_image">اختر صورة (اختياري)</string>
+    <string name="change_image">إضافة صورة أو تغييرها</string>
+    <string name="artist_profile_image">صورة ملف الفنان</string>
+    <string name="venue_profile_image">صورة المكان</string>
+    <string name="event_cover_image">صورة غلاف الفعالية</string>
+    <string name="image_upload_failed">فشل رفع الصورة: %1$s</string>
+    <string name="image_updated">تم تحديث الصورة.</string>
 
     <!-- Maps -->
     <string name="open_in_maps">فتح في الخرائط</string>

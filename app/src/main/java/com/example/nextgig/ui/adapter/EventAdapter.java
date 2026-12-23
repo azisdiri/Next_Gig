@@ -17,6 +17,7 @@ import com.example.nextgig.data.FavoriteDatabaseHelper;
 import com.example.nextgig.model.Artist;
 import com.example.nextgig.model.Event;
 import com.example.nextgig.model.Venue;
+import com.example.nextgig.util.ImageUploadManager;
 import com.google.android.material.button.MaterialButton;
 
 import java.text.SimpleDateFormat;
@@ -67,6 +68,9 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         EventRepository repo = EventRepository.getInstance();
         Artist artist = repo.getArtistById(event.getArtistId());
         Venue venue = repo.getVenueById(event.getVenueId());
+
+        int posterResId = event.getImageResId() != 0 ? event.getImageResId() : R.drawable.ic_launcher_background;
+        ImageUploadManager.load(holder.ivEventPoster, event.getImageUrl(), posterResId);
 
         holder.tvTitle.setText(event.getTitle());
         holder.tvArtist.setText(artist != null ? artist.getName() : "");
@@ -122,12 +126,14 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
+        ImageView ivEventPoster;
         TextView tvTitle, tvArtist, tvVenue, tvDate;
         MaterialButton btnDetails;
         ImageView btnFavorite;
 
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
+            ivEventPoster = itemView.findViewById(R.id.ivEventPoster);
             tvTitle = itemView.findViewById(R.id.tvItemTitle);
             tvArtist = itemView.findViewById(R.id.tvItemArtist);
             tvVenue = itemView.findViewById(R.id.tvItemVenue);

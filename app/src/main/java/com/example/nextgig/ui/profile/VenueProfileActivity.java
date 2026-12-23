@@ -6,17 +6,25 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.nextgig.R;
+import com.example.nextgig.data.AuthRepository;
 import com.example.nextgig.data.EventRepository;
+import com.example.nextgig.data.FirestoreEventRepository;
 import com.example.nextgig.model.Venue;
-import com.example.nextgig.util.MapStyleConfig;
+import com.example.nextgig.util.ImageUploadManager;
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.auth.FirebaseUser;
+import com.example.nextgig.util.MapStyleConfig;
 
 import org.maplibre.android.MapLibre;
 import org.maplibre.android.annotations.MarkerOptions;
@@ -30,6 +38,14 @@ public class VenueProfileActivity extends AppCompatActivity {
 
     private MapView mapView;
     private Venue venue;
+    private ImageView ivVenue;
+    private MaterialButton btnChangeImage;
+    private ProgressBar uploadProgress;
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> imagePicker =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) uploadImage(uri);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,7 +57,9 @@ public class VenueProfileActivity extends AppCompatActivity {
         String venueId = getIntent().getStringExtra("venue_id");
         venue = EventRepository.getInstance().getVenueById(venueId);
 
-        ImageView ivVenue = findViewById(R.id.ivVenue);
+        ivVenue = findViewById(R.id.ivVenue);
+        btnChangeImage = findViewById(R.id.btnChangeVenueImage);
+        uploadProgress = findViewById(R.id.uploadProgress);
         TextView tvVenueName = findViewById(R.id.tvVenueName);
         TextView tvVenueAddress = findViewById(R.id.tvVenueAddress);
         TextView tvVenueCity = findViewById(R.id.tvVenueCity);
@@ -59,12 +77,22 @@ public class VenueProfileActivity extends AppCompatActivity {
         }
 
         if (venue != null) {
-            ivVenue.setImageResource(venue.getImageResId());
+            int fallbackResId = venue.getImageResId() != 0
+                    ? venue.getImageResId() : R.drawable.ic_launcher_background;
+            ImageUploadManager.load(ivVenue, venue.getImageUrl(), fallbackResId);
             tvVenueName.setText(venue.getName());
             tvVenueAddress.setText(getString(R.string.venue_address) + venue.getAddress());
             tvVenueCity.setText(getString(R.string.artist_city) + venue.getCity() + " (" + venue.getGovernorate() + ")");
             tvVenueCapacity.setText(getString(R.string.venue_capacity) + venue.getCapacity());
             tvVenueDescription.setText(venue.getDescription());
+            FirebaseUser user = AuthRepository.getInstance().getCurrentUser();
+            if (user != null && user.getUid().equals(venue.getOwnerUid())) {
+                btnChangeImage.setVisibility(View.VISIBLE);
+                btnChangeImage.setOnClickListener(v -> imagePicker.launch(
+                        new PickVisualMediaRequest.Builder()
+                                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                                .build()));
+            }
 
             // Robust coordinate validation (not null, finite, valid lat/lon ranges)
             if (isValidCoordinates(venue.getLatitude(), venue.getLongitude())) {
@@ -91,6 +119,51 @@ public class VenueProfileActivity extends AppCompatActivity {
                 btnOpenInMaps.setVisibility(View.GONE);
                 tvLocationUnavailable.setVisibility(View.VISIBLE);
             }
+        }
+    }
+
+    private void uploadImage(Uri imageUri) {
+        btnChangeImage.setEnabled(false);
+        uploadProgress.setVisibility(View.VISIBLE);
+        ImageUploadManager.upload(this, imageUri, "venues", new ImageUploadManager.UploadCallback() {
+            @Override
+            public void onProgress(int percent) {
+                uploadProgress.setProgress(percent);
+            }
+
+            @Override
+            public void onSuccess(String downloadUrl) {
+                FirestoreEventRepository.getInstance().updateVenueImage(
+                        venue.getId(), venue.getOwnerUid(), downloadUrl,
+                        new FirestoreEventRepository.ImageUpdateCallback() {
+                            @Override
+                            public void onSuccess() {
+                                EventRepository.getInstance().updateVenueImage(venue.getId(), downloadUrl);
+                                finishImageUpdate(downloadUrl, null);
+                            }
+
+                            @Override
+                            public void onError(String errorMessage) {
+                                finishImageUpdate(null, errorMessage);
+                            }
+                        });
+            }
+
+            @Override
+            public void onError(String message) {
+                finishImageUpdate(null, message);
+            }
+        });
+    }
+
+    private void finishImageUpdate(String imageUrl, String errorMessage) {
+        uploadProgress.setVisibility(View.GONE);
+        btnChangeImage.setEnabled(true);
+        if (imageUrl != null) {
+            ImageUploadManager.load(ivVenue, imageUrl, R.drawable.ic_launcher_background);
+            Toast.makeText(this, R.string.image_updated, Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, getString(R.string.image_upload_failed, errorMessage), Toast.LENGTH_LONG).show();
         }
     }
 

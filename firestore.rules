@@ -1,0 +1,166 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for authentication and roles
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.get('admin', false) == true;
+    }
+
+    function getUserRole() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+             ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+             : null;
+    }
+
+    // Safe get helpers handling missing documents
+    function isArtistVerified(artistId) {
+      return exists(/databases/$(database)/documents/artists/$(artistId))
+             && get(/databases/$(database)/documents/artists/$(artistId)).data.verificationStatus == 'verified';
+    }
+
+    function isVenueVerified(venueId) {
+      return exists(/databases/$(database)/documents/venues/$(venueId))
+             && get(/databases/$(database)/documents/venues/$(venueId)).data.verificationStatus == 'verified';
+    }
+
+    function getArtistOwner(artistId) {
+      return exists(/databases/$(database)/documents/artists/$(artistId))
+             ? get(/databases/$(database)/documents/artists/$(artistId)).data.ownerUid
+             : null;
+    }
+
+    function getVenueOwner(venueId) {
+      return exists(/databases/$(database)/documents/venues/$(venueId))
+             ? get(/databases/$(database)/documents/venues/$(venueId)).data.ownerUid
+             : null;
+    }
+
+    // 1. Users Collection
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+
+      allow create: if isAuthenticated()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    && request.resource.data.role in ['public', 'musician', 'venue_owner']
+                    && request.resource.data.displayName is string
+                    && request.resource.data.displayName.size() > 0
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 0;
+
+      allow update: if isAuthenticated()
+                    && request.auth.uid == userId
+                    && request.resource.data.role == resource.data.role
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email'])
+                    && request.resource.data.displayName is string
+                    && request.resource.data.displayName.size() > 0
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 0;
+
+      allow delete: if false;
+    }
+
+    // 2. Artists Collection
+    match /artists/{artistId} {
+      allow read: if resource.data.verificationStatus == 'verified'
+                    || (isAuthenticated() && request.auth.uid == resource.data.ownerUid)
+                    || isAdmin();
+
+      allow create: if isAuthenticated()
+                    && request.auth.uid == request.resource.data.ownerUid
+                    && request.resource.data.verificationStatus == 'pending'
+                    && getUserRole() == 'musician';
+
+      allow update: if isAuthenticated()
+                    && (
+                      isAdmin()
+                      || (
+                        request.auth.uid == resource.data.ownerUid
+                        && request.resource.data.ownerUid == resource.data.ownerUid
+                        && request.resource.data.verificationStatus == resource.data.verificationStatus
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'description', 'biography', 'genres', 'city', 'imageUrl'])
+                      )
+                    );
+
+      allow delete: if isAdmin();
+    }
+
+    // 3. Venues Collection
+    match /venues/{venueId} {
+      allow read: if resource.data.verificationStatus == 'verified'
+                    || (isAuthenticated() && request.auth.uid == resource.data.ownerUid)
+                    || isAdmin();
+
+      allow create: if isAuthenticated()
+                    && request.auth.uid == request.resource.data.ownerUid
+                    && request.resource.data.verificationStatus == 'pending'
+                    && getUserRole() == 'venue_owner';
+
+      allow update: if isAuthenticated()
+                    && (
+                      isAdmin()
+                      || (
+                        request.auth.uid == resource.data.ownerUid
+                        && request.resource.data.ownerUid == resource.data.ownerUid
+                        && request.resource.data.verificationStatus == resource.data.verificationStatus
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'description', 'address', 'city', 'governorate', 'latitude', 'longitude', 'capacity', 'imageUrl'])
+                      )
+                    );
+
+      allow delete: if isAdmin();
+    }
+
+    // 4. Events Collection
+    match /events/{eventId} {
+      allow read: if resource.data.published == true
+                    || (isAuthenticated() && request.auth.uid == resource.data.creatorUid)
+                    || isAdmin();
+
+      allow create: if isAuthenticated()
+                    && request.auth.uid == request.resource.data.creatorUid
+                    && (
+                      (getUserRole() == 'musician'
+                       && request.auth.uid == getArtistOwner(request.resource.data.artistId)
+                       && isArtistVerified(request.resource.data.artistId)
+                       && isVenueVerified(request.resource.data.venueId))
+                      ||
+                      (getUserRole() == 'venue_owner'
+                       && request.auth.uid == getVenueOwner(request.resource.data.venueId)
+                       && isVenueVerified(request.resource.data.venueId)
+                       && isArtistVerified(request.resource.data.artistId))
+                      || isAdmin()
+                    );
+
+      allow update: if isAuthenticated()
+                    && (
+                      isAdmin()
+                      || (
+                        request.auth.uid == resource.data.creatorUid
+                        && request.resource.data.creatorUid == resource.data.creatorUid
+                        && request.resource.data.artistId == resource.data.artistId
+                        && request.resource.data.venueId == resource.data.venueId
+                        // If updating to published = true, ensure both referenced profiles remain verified
+                        && (!request.resource.data.published || (
+                            isArtistVerified(resource.data.artistId)
+                            && isVenueVerified(resource.data.venueId)
+                        ))
+                        // Ensure creator remains authorized owner of either artist or venue
+                        && (
+                          (getUserRole() == 'musician' && request.auth.uid == getArtistOwner(resource.data.artistId))
+                          || (getUserRole() == 'venue_owner' && request.auth.uid == getVenueOwner(resource.data.venueId))
+                          || isAdmin()
+                        )
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'description', 'genres', 'startTime', 'priceTnd', 'capacity', 'bookedCount', 'published', 'imageUrl'])
+                      )
+                    );
+
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -28,20 +28,20 @@ public class EventRepository {
     }
 
     private void loadMockData() {
-        // Artists (Demo)
-        artists.add(new Artist("art_1", "Trio Andalou", "Traditional and modern Andalusian fusion music.", "Jazz / Fusion", "Tunis", R.drawable.ic_launcher_background));
-        artists.add(new Artist("art_2", "The Monoliths", "Alternative rock band from the Tunisian underground scene.", "Rock", "Tunis", R.drawable.ic_launcher_background));
-        artists.add(new Artist("art_3", "Malouf El Medina", "Classical Tunisian Malouf orchestra.", "Malouf", "Sousse", R.drawable.ic_launcher_background));
-        artists.add(new Artist("art_4", "Carthage Electronic", "Electronic live set mixing oriental scales and techno beats.", "Electro", "Hammamet", R.drawable.ic_launcher_background));
+        // Artists (Demo with restored PNG image assets)
+        artists.add(new Artist("art_1", "Trio Andalou", "Traditional and modern Andalusian fusion music.", "Jazz / Fusion", "Tunis", R.drawable.artist_trio_andalou));
+        artists.add(new Artist("art_2", "The Monoliths", "Alternative rock band from the Tunisian underground scene.", "Rock", "Tunis", R.drawable.artist_monoliths));
+        artists.add(new Artist("art_3", "Malouf El Medina", "Classical Tunisian Malouf orchestra.", "Malouf", "Sousse", R.drawable.artist_malouf_el_medina));
+        artists.add(new Artist("art_4", "Carthage Electronic", "Electronic live set mixing oriental scales and techno beats.", "Electro", "Hammamet", R.drawable.artist_carthage_electronic));
 
-        // Venues (Demo)
-        venues.add(new Venue("venue_1", "Le Café Métropole", "Cozy café hosting live jazz and acoustic nights.", "Avenue Habib Bourguiba", "Tunis", "Tunis", 36.8065, 10.1815, 150, R.drawable.ic_launcher_background));
-        venues.add(new Venue("venue_2", "Dar El Marsa", "Cultural seaside venue known for alternative rock and indie acts.", "Corniche de La Marsa", "La Marsa", "Tunis", 36.8782, 10.3263, 200, R.drawable.ic_launcher_background));
-        venues.add(new Venue("venue_3", "Sousse Cultural Space", "A vibrant hub for traditional and contemporary Tunisian arts.", "Boulevard 14 Janvier", "Sousse", "Sousse", 35.8256, 10.6369, 300, R.drawable.ic_launcher_background));
-        venues.add(new Venue("venue_4", "Hammamet Open Air Theatre", "Scenic open-air stage by the Mediterranean.", "Zone Touristique", "Hammamet", "Nabeul", 36.4000, 10.6167, 500, R.drawable.ic_launcher_background));
-        venues.add(new Venue("venue_5", "Bizerte Kasbah Stage", "Historic venue overlooking the old port of Bizerte.", "Old Port", "Bizerte", "Bizerte", 37.2744, 9.8739, 250, R.drawable.ic_launcher_background));
+        // Venues (Demo with integrated PNG venue images)
+        venues.add(new Venue("venue_1", "Le Café Métropole", "Cozy café hosting live jazz and acoustic nights.", "Avenue Habib Bourguiba", "Tunis", "Tunis", 36.8065, 10.1815, 150, R.drawable.venue_cafe_metropole));
+        venues.add(new Venue("venue_2", "Dar El Marsa", "Cultural seaside venue known for alternative rock and indie acts.", "Corniche de La Marsa", "La Marsa", "Tunis", 36.8782, 10.3263, 200, R.drawable.venue_dar_el_marsa));
+        venues.add(new Venue("venue_3", "Sousse Cultural Space", "A vibrant hub for traditional and contemporary Tunisian arts.", "Boulevard 14 Janvier", "Sousse", "Sousse", 35.8256, 10.6369, 300, R.drawable.venue_sousse_cultural_space));
+        venues.add(new Venue("venue_4", "Hammamet Open Air Theatre", "Scenic open-air stage by the Mediterranean.", "Zone Touristique", "Hammamet", "Nabeul", 36.4000, 10.6167, 500, R.drawable.venue_hammamet_open_air));
+        venues.add(new Venue("venue_5", "Bizerte Kasbah Stage", "Historic venue overlooking the old port of Bizerte.", "Old Port", "Bizerte", "Bizerte", 37.2744, 9.8739, 250, R.drawable.venue_bizerte_kasbah_stage));
 
-        // Events (Demo with dynamic future dates)
+        // Events (Demo with restored PNG poster assets)
         long now = System.currentTimeMillis();
         long dayMillis = 86400000L;
 
@@ -53,7 +53,8 @@ public class EventRepository {
                 "venue_1",
                 "Jazz",
                 now + (2 * dayMillis),
-                25.0
+                25.0,
+                R.drawable.poster_jazz_night
         ));
 
         events.add(new Event(
@@ -64,7 +65,8 @@ public class EventRepository {
                 "venue_2",
                 "Rock",
                 now + (4 * dayMillis),
-                20.0
+                20.0,
+                R.drawable.poster_rock_underground
         ));
 
         events.add(new Event(
@@ -75,7 +77,8 @@ public class EventRepository {
                 "venue_3",
                 "Malouf",
                 now + (7 * dayMillis),
-                15.0
+                15.0,
+                R.drawable.poster_malouf_heritage
         ));
 
         events.add(new Event(
@@ -86,7 +89,8 @@ public class EventRepository {
                 "venue_4",
                 "Electro",
                 now + (10 * dayMillis),
-                30.0
+                30.0,
+                R.drawable.poster_electronic_sunset
         ));
 
         events.add(new Event(
@@ -97,8 +101,72 @@ public class EventRepository {
                 "venue_5",
                 "Acoustic",
                 now + (14 * dayMillis),
-                10.0
+                10.0,
+                R.drawable.poster_bizerte_acoustics
         ));
+    }
+
+    public void addArtists(List<Artist> newArtists) {
+        if (newArtists == null) return;
+        for (Artist artist : newArtists) {
+            addArtist(artist);
+        }
+    }
+
+    public void addVenues(List<Venue> newVenues) {
+        if (newVenues == null) return;
+        for (Venue venue : newVenues) {
+            addVenue(venue);
+        }
+    }
+
+    public void addEvents(List<Event> newEvents) {
+        if (newEvents == null) return;
+        for (Event event : newEvents) {
+            addEvent(event);
+        }
+    }
+
+    public void addArtist(Artist artist) {
+        if (artist == null) return;
+        boolean exists = false;
+        for (Artist existing : artists) {
+            if (existing.getId().equals(artist.getId())) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            artists.add(artist);
+        }
+    }
+
+    public void addVenue(Venue venue) {
+        if (venue == null) return;
+        boolean exists = false;
+        for (Venue existing : venues) {
+            if (existing.getId().equals(venue.getId())) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            venues.add(venue);
+        }
+    }
+
+    public void addEvent(Event event) {
+        if (event == null) return;
+        boolean exists = false;
+        for (Event existing : events) {
+            if (existing.getId().equals(event.getId())) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            events.add(event);
+        }
     }
 
     public List<Event> getAllEvents() {
@@ -144,6 +212,31 @@ public class EventRepository {
             }
         }
         return null;
+    }
+
+    public void updateArtistImage(String artistId, String imageUrl) {
+        for (int i = 0; i < artists.size(); i++) {
+            Artist artist = artists.get(i);
+            if (artist.getId().equals(artistId)) {
+                artists.set(i, new Artist(artist.getId(), artist.getName(), artist.getDescription(),
+                        artist.getGenres(), artist.getCity(), artist.getImageResId(), imageUrl,
+                        artist.getOwnerUid(), artist.getVerificationStatus()));
+                return;
+            }
+        }
+    }
+
+    public void updateVenueImage(String venueId, String imageUrl) {
+        for (int i = 0; i < venues.size(); i++) {
+            Venue venue = venues.get(i);
+            if (venue.getId().equals(venueId)) {
+                venues.set(i, new Venue(venue.getId(), venue.getName(), venue.getDescription(),
+                        venue.getAddress(), venue.getCity(), venue.getGovernorate(), venue.getLatitude(),
+                        venue.getLongitude(), venue.getCapacity(), venue.getImageResId(), imageUrl,
+                        venue.getOwnerUid(), venue.getVerificationStatus()));
+                return;
+            }
+        }
     }
 
     public List<String> getAvailableGenres() {

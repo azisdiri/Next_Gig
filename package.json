@@ -1,0 +1,20 @@
+{
+  "name": "nextgig-firestore-tests",
+  "version": "1.0.0",
+  "description": "Firestore Security Rules unit tests for Next Gig",
+  "scripts": {
+    "test": "firebase emulators:exec --project nextgig-test \"jest --detectOpenHandles\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.1",
+    "firebase": "^10.8.0",
+    "firebase-tools": "^13.0.0",
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  }
+}

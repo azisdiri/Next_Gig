@@ -14,12 +14,17 @@
     <string name="home_subtitle">Découvrez les concerts et artistes à venir</string>
     <string name="featured_events">Concerts à la une</string>
     <string name="view_details">Voir les détails</string>
+    <string name="loading_events">Chargement des concerts…</string>
+    <string name="no_events_home">Aucun concert à venir trouvé.</string>
+    <string name="fallback_mock_notice">Erreur de connexion : Affichage des concerts de démonstration.</string>
 
     <!-- Explore Tab -->
     <string name="explore_title">Explorer les concerts</string>
     <string name="search_hint">Rechercher un artiste, un lieu, un genre…</string>
     <string name="all_genres">Tous les genres</string>
     <string name="all_cities">Toutes les villes</string>
+    <string name="no_genres_available">Aucun genre disponible</string>
+    <string name="no_cities_available">Aucune ville disponible</string>
     <string name="reset_filters">Effacer les filtres</string>
     <string name="no_events_found">Aucun concert ne correspond à vos critères</string>
 
@@ -37,6 +42,47 @@
     <string name="role_venue">Rôle : Responsable de lieu</string>
     <string name="switch_role">Changer de rôle (Démo)</string>
 
+    <!-- Auth & Profiles -->
+    <string name="login_title">Connexion</string>
+    <string name="register_title">Créer un compte</string>
+    <string name="email_hint">E-mail</string>
+    <string name="password_hint">Mot de passe</string>
+    <string name="confirm_password_hint">Confirmer le mot de passe</string>
+    <string name="display_name_hint">Nom complet</string>
+    <string name="select_role">Sélectionner un rôle</string>
+    <string name="role_option_public">Public (Mélomane)</string>
+    <string name="role_option_musician">Musicien / Groupe</string>
+    <string name="role_option_venue">Responsable de lieu</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="btn_logout">Se déconnecter</string>
+    <string name="prompt_no_account">Vous n\'avez pas de compte ? S\'inscrire</string>
+    <string name="prompt_has_account">Vous avez déjà un compte ? Se connecter</string>
+    <string name="welcome_guest">Bienvenue sur Next Gig ! Connectez-vous pour gérer votre profil et vos favoris.</string>
+    <string name="label_email">E-mail : </string>
+    <string name="label_role">Rôle : </string>
+    <string name="error_empty_fields">Veuillez remplir tous les champs</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="error_password_length">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="registration_success">Inscription réussie !</string>
+    <string name="role_desc_public">Type de compte : Mélomane / Auditeur</string>
+    <string name="role_desc_musician">Compte Artiste — Gérez vos concerts et votre profil d\'artiste</string>
+    <string name="role_desc_venue">Compte Responsable de lieu — Gérez votre établissement et vos événements</string>
+    <string name="artist_profile_prompt">Aucun profil d\'artiste trouvé. Soumettez-en un pour vérification.</string>
+    <string name="venue_profile_prompt">Aucun profil de lieu trouvé. Soumettez-en un pour vérification.</string>
+    <string name="profile_checking">Vérification de votre profil…</string>
+    <string name="profile_already_submitted">Votre profil a déjà été soumis.</string>
+    <string name="profile_submission_success">Profil soumis pour examen.</string>
+    <string name="profile_submission_failed">Échec de l\'envoi du profil : %1$s</string>
+    <string name="profile_required_field">Ce champ est obligatoire</string>
+    <string name="venue_capacity_invalid">Saisissez une capacité positive</string>
+    <string name="profile_loading_error">Impossible de charger le profil utilisateur. Veuillez vérifier votre connexion.</string>
+    <string name="profile_loading">Chargement du profil…</string>
+    <string name="profile_user_default">Utilisateur</string>
+    <string name="logged_out_toast">Déconnecté</string>
+    <string name="profile_error_invalid_role">Erreur : Rôle utilisateur invalide</string>
+    <string name="profile_error_missing_doc">Erreur : Profil utilisateur introuvable</string>
+
     <!-- Event Detail -->
     <string name="event_detail_title">Détails du concert</string>
     <string name="event_not_found">Concert introuvable</string>
@@ -51,6 +97,45 @@
     <string name="venue_capacity">Capacité : </string>
     <string name="view_artist_profile">Voir le profil de l\u0027artiste</string>
     <string name="view_venue_profile">Voir le profil du lieu</string>
+    <string name="artist_submission_title">Soumettre un profil d\u0027artiste</string>
+    <string name="artist_name_hint">Nom de l\u0027artiste ou du groupe</string>
+    <string name="artist_description_hint">Biographie (facultatif)</string>
+    <string name="artist_genres_hint">Genres séparés par des virgules (facultatif)</string>
+    <string name="artist_city_hint">Ville (facultatif)</string>
+    <string name="submit_artist_profile">Soumettre le profil d\u0027artiste</string>
+    <string name="venue_submission_title">Soumettre un profil de lieu</string>
+    <string name="venue_name_hint">Nom du lieu</string>
+    <string name="venue_description_hint">Description (facultatif)</string>
+    <string name="venue_address_hint">Adresse</string>
+    <string name="venue_city_hint">Ville</string>
+    <string name="venue_governorate_hint">Gouvernorat</string>
+    <string name="venue_capacity_hint">Capacité</string>
+    <string name="submit_venue_profile">Soumettre le profil du lieu</string>
+    <string name="create_event">Créer un événement</string>
+    <string name="create_event_title">Créer un événement</string>
+    <string name="event_title_hint">Titre de l’événement</string>
+    <string name="event_description_hint">Description</string>
+    <string name="event_choose_date_time">Choisir la date et l’heure</string>
+    <string name="event_date_time_not_selected">Date et heure non sélectionnées</string>
+    <string name="event_date_time_required">Choisissez une date et une heure.</string>
+    <string name="event_date_time_future">Choisissez une date et une heure futures.</string>
+    <string name="event_genre_hint">Genre</string>
+    <string name="event_venue_label">Lieu vérifié</string>
+    <string name="event_venue_city">Ville : %1$s</string>
+    <string name="event_sign_in_required">Connectez-vous pour créer un événement.</string>
+    <string name="event_no_verified_artist">Un profil d’artiste vérifié est requis.</string>
+    <string name="event_no_verified_venues">Aucun lieu vérifié ne vous appartenant n’est disponible.</string>
+    <string name="event_profile_load_failed">Impossible de charger votre profil vérifié ou vos lieux.</string>
+    <string name="event_venue_required">Sélectionnez un lieu vérifié.</string>
+    <string name="event_creation_success">Événement créé et publié.</string>
+    <string name="event_creation_failed">Échec de la création : %1$s</string>
+    <string name="select_image">Choisir une image (facultatif)</string>
+    <string name="change_image">Ajouter ou modifier l’image</string>
+    <string name="artist_profile_image">Image du profil artiste</string>
+    <string name="venue_profile_image">Photo du lieu</string>
+    <string name="event_cover_image">Image de couverture de l’événement</string>
+    <string name="image_upload_failed">Échec du téléversement : %1$s</string>
+    <string name="image_updated">Image mise à jour.</string>
 
     <!-- Maps -->
     <string name="open_in_maps">Ouvrir dans une application de cartographie</string>

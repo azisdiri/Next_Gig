@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "882542386004",
+    "project_id": "next-gig-c2038",
+    "storage_bucket": "next-gig-c2038.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:882542386004:android:a40c7f0235e7fd5e0a06c1",
+        "android_client_info": {
+          "package_name": "com.example.nextgig"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdTtFKTopzU9EXwwEETnZMjPObmFDQp5g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
